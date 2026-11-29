@@ -52,7 +52,7 @@ while true; do
     echo ""
     
     # Read user input
-    read -p "Your choice: " user_input
+    read -r -p "Your choice: " user_input
     echo ""
 
     # Check for quit option (handles both uppercase and lowercase)
@@ -77,7 +77,9 @@ while true; do
     echo "Computer chose: ${choices[$comp_choice]}"
     echo ""
 
-    # Game logic
+    # --- CORE GAME LOGIC ---
+    
+    # Scenarios where the game ends in a tie
     if [ "$user_input" -eq "$comp_choice" ]; then
         ((ties_count++))
         # Handle Tie Insults
@@ -88,7 +90,7 @@ while true; do
         esac
         echo -e "${YELLOW}🤝 IT'S A TIE! $TAUNT${NC}"
     
-    # Player wins 
+    # Scenarios where the Player wins 
     elif [[ "$user_input" -eq 1 && "$comp_choice" -eq 3 ]]; then
         INSULT=${WIN_ROCK_INSULTS[$RANDOM % ${#WIN_ROCK_INSULTS[@]}]}
         echo "💥 ROCK CRUSHES SCISSORS!"
@@ -105,7 +107,8 @@ while true; do
         echo -e "${GREEN}🏆 YOU WIN! $INSULT${NC}"
         ((player_score++))
     else
-        # Computer wins
+
+        # Scenarios where the Computer wins
         case "$comp_choice" in
             1)
                 echo "💥 ROCK CRUSHES SCISSORS!"
@@ -141,15 +144,8 @@ echo "              GAME OVER                "
 echo "========================================"
 echo "Thanks for playing!"
 echo ""
-echo "Final Score:"
-echo "🏆 You: $player_score"
-echo "💻 Computer: $computer_score"
-echo ""
-echo "--- Final Game Statistics ---"
+echo "🏆 You: $player_score  |  💻 Computer: $computer_score  |  🤝 Ties: $ties_count"
 echo "Total Games Played: $total_games"
-echo "Wins: $player_score"
-echo "Losses: $computer_score"
-echo "Ties: $ties_count"
 
 # Calculate win percentage using awk which handles floating integers
 if [ "$total_games" -gt 0 ]; then
