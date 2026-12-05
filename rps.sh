@@ -24,8 +24,8 @@ TIE_SCISSORS_INSULTS=("Scissor me timbers. Try something else." "Don't cross bla
 
 # --- SECRET MODE TRASH TALK ARRAYS ---
 # Computer Loses (Player Wins) 
-WIN_LIZARD_INSULTS=("My lizard just made a snack out of you." "Cold-blooded victory!")
-WIN_SPOCK_INSULTS=("Live long and lose, human." "Logic dictates that you just got outplayed.")
+WIN_LIZARD_INSULTS=("Your lizard just made a snack out of me." "Cold-blooded victory!")
+WIN_SPOCK_INSULTS=("Live long and lose, human." "Logic dictates that I just got outplayed.")
 
 # Computer Wins (Player Loses)
 LOSS_LIZARD_INSULTS=("You just got outsmarted by a reptile." "Venomous defeat. How embarrassing.")
