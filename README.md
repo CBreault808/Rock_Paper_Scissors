@@ -1,32 +1,42 @@
 # Rock Paper Scissors
 
-## Code Overview
+**Author:** Christopher Breault  |  **Script:** `rps.sh`
 
-The program starts by welcoming the user to a Bash Battle and then prompting them to choose between Rock, Paper, or Scissors. Each choice is assigned to 1, 2, and 3 respectively. The program will then generate a random choice for the computer using the same options. 
+## Getting Started
 
+To make the script executable in a Linux shell:
 
-The game determines the winner using classic rules:
+```bash
+chmod +x rps.sh
+./rps.sh
+```
 
-* Rock beats Scissors
-* Scissors beats Paper
-* Paper beats Rock
-* Same choice = Tie
+## Overview
 
-The program also color codes the outcomes of each battle:
-
-* Green = Wins
-* Yellow = Tie
-* Red = Loss
-
-Some added features the game includes:
-
-* Trash-talking computer
-* Statistics such as total games, # of wins and losses, and win percentage
-* Secret Mode options such as Lizard and Spock
+The program welcomes the user to a Bash Battle and prompts them to choose between **Rock (`1`)**, **Paper (`2`)**, or **Scissors (`3`)**, or enter **`Q`** to quit. The computer randomly generates its own selection, and the winner is determined using classic rules:
 
 
-To make the script executable in a Linux shell, use the command `chmod +x rps.sh`
+* **Rock** beats Scissors
+* **Scissors** beat Paper
+* **Paper** beats Rock
+* **Same choice** = Tie
 
-This code is a work-in-progress and requires testing in Linux VMs and containers. The final product will be available by December 8, 2026.
+## Features
 
-This file will be updated as changes progress!
+* **Color-Coded Outcomes:** Round results are highlighted using ANSI colors (**Green** = Win, **Yellow** = Tie, **Red** = Loss).
+* **Trash-Talking Opponent:** Dynamic, move-specific insults tailored to the exact matchup and outcome.
+* **End-of-Game Statistics:** Tracks total games played, wins, losses, ties, and overall win percentage (calculated via `awk`).
+
+
+## Secret Mode 
+
+Entering **`42`** at the weapon selection prompt toggles **Secret Mode** mode on or off, unlocking options `4` (Lizard) and `5` (Spock) along with custom matchup insults.
+
+Additional rules in Secret Mode:
+
+* **Lizard** beats Paper and Spock (loses to Rock and Scissors)
+* **Spock** beats Scissors and Rock (loses to Paper and Lizard)
+
+
+
+
